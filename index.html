@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Na Natureza Selvagem — Avaliação A3 · Perspectivas Fenomenológicas, Existenciais e Humanistas</title>
+  <meta name="description" content="Apresentação interativa da Avaliação A3 de Perspectivas Fenomenológicas, Existenciais e Humanistas sobre o filme Na Natureza Selvagem (Into the Wild).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra de progresso superior -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Cabeçalho flutuante minimalista -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">Na Natureza Selvagem</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub">Avaliação A3 — Perspectivas Fenomenológicas, Existenciais e Humanistas</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnOverview" type="button" title="Ver todos os slides (tecla G)" aria-label="Ver índice de slides">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="btn-label">Índice</span>
+      </button>
+      <button class="icon-btn" id="btnNotes" type="button" title="Roteiro de fala do apresentador (tecla N)" aria-label="Abrir notas do apresentador" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/>
+        </svg>
+        <span class="btn-label">Roteiro</span>
+      </button>
+      <button class="icon-btn" id="btnShare" type="button" title="Copiar link da apresentação" aria-label="Copiar link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round"/>
+        </svg>
+        <span class="btn-label">Link</span>
+      </button>
+      <button class="icon-btn" id="btnFullscreen" type="button" title="Tela cheia (tecla F)" aria-label="Alternar tela cheia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Palco principal dos slides -->
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- ==================== SLIDE 01: CAPA ==================== -->
+    <section class="slide slide-cover is-active" data-slide="1" data-title="Capa · Na Natureza Selvagem">
+      <div class="cover-bg">
+        <img class="clip-poster" src="assets/capa-alasca.jpg" alt="Paisagem selvagem do Alasca com o ônibus abandonado em meio às montanhas e pinheiros">
+        <div
+          class="yt-clip-bg"
+          data-yt-id="XZG1FzyB8DI"
+          data-start="90"
+          data-end="120"
+          data-label="Trecho do trailer oficial de Na Natureza Selvagem (sem som)"
+        ></div>
+        <div class="cover-overlay"></div>
+      </div>
+
+      <div class="cover-content">
+        <div class="cover-card">
+          <div class="accent-stem" aria-hidden="true"></div>
+          <p class="eyebrow">Universidade Anhembi Morumbi · Graduação em Psicologia · Avaliação A3 — Perspectivas Fenomenológicas, Existenciais e Humanistas</p>
+          <h1 class="cover-title">Na Natureza Selvagem</h1>
+          <p class="cover-original"><em>Into the Wild</em> · Dir. Sean Penn, 2007</p>
+          <p class="cover-subtitle">Uma leitura fenomenológico-existencial sobre liberdade, angústia, vínculos e sentido da existência.</p>
+          <div class="gold-rule" aria-hidden="true"></div>
+
+          <div class="cover-meta">
+            <div class="meta-row">
+              <div class="meta-block">
+                <span class="meta-label">Integrantes</span>
+                <ul class="meta-list">
+                  <li>
+                    <span class="person-name">Danielle de Jesus Thiofilo</span>
+                    <span class="ra-tag">RA 12523124364</span>
+                  </li>
+                  <li>
+                    <span class="person-name">Michael Fernandes Ferreira</span>
+                    <span class="ra-tag">RA 12523139593</span>
+                  </li>
+                  <li>
+                    <span class="person-name">Willian Paixão Mesquita</span>
+                    <span class="ra-tag">RA 12523172983</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="meta-block">
+                <span class="meta-label">Docentes</span>
+                <ul class="meta-list">
+                  <li><span class="person-name">Prof.ª Ana Lucia Nogueira Braz</span></li>
+                  <li><span class="person-name">Prof.ª Marta Cristina Souza</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-cta-row">
+            <button class="primary-btn" type="button" data-action="next">
+              Iniciar apresentação
+              <span aria-hidden="true">→</span>
+            </button>
+            <span class="kbd-hint">Use as setas <strong>←</strong> <strong>→</strong> ou deslize no celular</span>
+          </div>
+        </div>
+
+        <!-- Legenda sincronizada da cena de fundo na capa -->
+        <div
+          class="cover-subtitle-bar"
+          data-captions="“Não há nada mais perigoso para o espírito aventureiro do que um futuro seguro.”|Christopher abandona bens, carreira e certezas em busca de uma existência autêntica.|Uma leitura fenomenológico-existencial sobre liberdade, vínculos e finitude."
+        >
+          <span class="caption-badge">Cena do filme · Sem som</span>
+          <p class="caption-text">“Não há nada mais perigoso para o espírito aventureiro do que um futuro seguro.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: POSTURA CLÍNICA / EPOCHÉ ==================== -->
+    <section class="slide" data-slide="2" data-title="01 · Postura Clínica e Epoché">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">01 · Postura Clínica</span></div>
+          <h2>Epoché: suspender julgamentos para compreender a experiência</h2>
+          <p class="lead">Antes de explicar ou rotular os personagens, a fenomenologia convida a olhar para o fenômeno como ele aparece para quem o vive.</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="card card-muted">
+            <div class="card-badge badge-muted">O que suspendemos</div>
+            <h3>Olhar moralista ou diagnóstico</h3>
+            <ul class="clean-list muted-list">
+              <li>Rotular Christopher como “herói romântico” ou “jovem irresponsável”.</li>
+              <li>Reduzir os conflitos familiares a “culpados” ou “vilões”.</li>
+              <li>Buscar um diagnóstico patologizante pronto para explicar escolhas existenciais.</li>
+            </ul>
+          </article>
+
+          <article class="card card-featured">
+            <div class="card-badge badge-emerald">Nossa lente na A3</div>
+            <h3>Atitude fenomenológico-existencial</h3>
+            <ul class="clean-list">
+              <li><strong>Redução fenomenológica (Epoché):</strong> colocar pressupostos e julgamentos entre parênteses.</li>
+              <li><strong>Perguntar “Como?”:</strong> descrever como cada sujeito atribui sentido ao próprio mundo vivido.</li>
+              <li><strong>Múltiplas perspectivas:</strong> compreender a história a partir de três personagens — sem fechar em diagnóstico.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="character-strip">
+          <div class="char-pill">
+            <span class="char-num">01</span>
+            <div>
+              <strong>Christopher McCandless</strong>
+              <span>Liberdade, ruptura e busca de sentido</span>
+            </div>
+          </div>
+          <div class="char-pill">
+            <span class="char-num">02</span>
+            <div>
+              <strong>Walt McCandless (Pai)</strong>
+              <span>Estabilidade, controle e alteridade</span>
+            </div>
+          </div>
+          <div class="char-pill">
+            <span class="char-num">03</span>
+            <div>
+              <strong>Billie McCandless (Mãe)</strong>
+              <span>Ausência, incerteza e vínculos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: PARTIDA ==================== -->
+    <section class="slide" data-slide="3" data-title="02 · A Partida de Christopher">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">02 · Partida</span></div>
+          <h2>Christopher transforma a fuga em projeto de vida</h2>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-text">
+            <p class="body-lg">Baseado na história real narrada por Jon Krakauer, o filme acompanha um jovem recém-formado que abandona bens materiais, doa suas economias, destrói documentos e se afasta da família.</p>
+            <p class="body-lg">Ao adotar o nome <strong>Alexander Supertramp</strong>, Christopher inicia uma travessia pelos Estados Unidos em direção ao Alasca, buscando uma existência menos convencional e mais coerente com seus valores.</p>
+
+            <div class="callout-mist">
+              <p>A fuga deixa de ser apenas deslocamento geográfico: torna-se uma forma radical de organizar a própria existência.</p>
+            </div>
+          </div>
+
+          <figure class="media-frame">
+            <div class="clip-monitor">
+              <div class="clip-stage">
+                <img class="clip-poster" src="assets/estrada-partida.jpg" alt="Cena de partida na estrada rumo ao Alasca">
+                <div
+                  class="yt-clip-embed"
+                  data-yt-id="Xt73Wf-Pou0"
+                  data-start="48"
+                  data-end="82"
+                  data-label="Trecho do filme: Christopher queima dinheiro e documentos e parte pela estrada (sem som)"
+                ></div>
+                <div class="clip-vignette" aria-hidden="true"></div>
+                <div class="clip-top-tag">Trecho do filme · Sem som</div>
+              </div>
+              <div
+                class="cinema-subtitle"
+                data-captions="“Não preciso de dinheiro. Ele torna as pessoas cautelosas.”|Ao queimar dinheiro e documentos, Christopher rompe com o roteiro esperado.|A estrada deixa de ser fuga: torna-se um projeto radical de existência."
+              >
+                <p class="caption-text">“Não preciso de dinheiro. Ele torna as pessoas cautelosas.”</p>
+              </div>
+            </div>
+            <figcaption>Cena: Ruptura material e partida · Legenda sincronizada à fala</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: FENOMENOLOGIA / MUNDO VIVIDO ==================== -->
+    <section class="slide" data-slide="4" data-title="03 · Fenomenologia e Mundo Vivido">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">03 · Fenomenologia</span></div>
+          <h2>O mundo vivido muda quando Christopher rompe com o esperado</h2>
+          <p class="lead">A realidade ganha sentido a partir da experiência concreta de quem a vive. Clique em cada ponto para aprofundar:</p>
+        </div>
+
+        <div class="orbit-stage" id="orbitStage">
+          <div class="orbit-center">
+            <span class="orbit-center-kicker">Mundo vivido</span>
+            <strong>Habitar o mundo pela experiência</strong>
+          </div>
+
+          <div class="orbit-cards">
+            <button class="orbit-node is-selected" type="button" data-orbit="0">
+              <span class="node-tag">Ruptura de valores</span>
+              <strong>Status acadêmico sem sentido</strong>
+              <span class="node-desc">Conflitos familiares e contradições dos pais abalam sua confiança no roteiro tradicional.</span>
+            </button>
+
+            <button class="orbit-node" type="button" data-orbit="1">
+              <span class="node-tag">Rejeição simbólica</span>
+              <strong>Dinheiro e carreira perdem valor</strong>
+              <span class="node-desc">Privilégios materiais deixam de representar realização e passam a simbolizar superficialidade.</span>
+            </button>
+
+            <button class="orbit-node" type="button" data-orbit="2">
+              <span class="node-tag">Horizonte aberto</span>
+              <strong>Viagem interpretada como autonomia</strong>
+              <span class="node-desc">A distância da condição externa evidencia o abismo entre privilégio objetivo e conflito subjetivo.</span>
+            </button>
+
+            <button class="orbit-node" type="button" data-orbit="3">
+              <span class="node-tag">Espaço vivido</span>
+              <strong>Natureza como prova e descoberta</strong>
+              <span class="node-desc">O Alasca não é apenas cenário: torna-se espaço concreto de desafio, verdade e transformação.</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="footer-note">Uma mesma realidade objetiva adquire significados completamente diferentes para cada sujeito.</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: EXISTENCIALISMO / SARTRE ==================== -->
+    <section class="slide" data-slide="5" data-title="04 · Jean-Paul Sartre: Liberdade e Angústia">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">04 · Jean-Paul Sartre</span></div>
+          <h2>A liberdade de escolher também produz angústia</h2>
+          <p class="lead">Para Sartre, o ser humano constrói sua existência por meio das escolhas. Não escolher também é uma escolha — e nenhuma decisão vem com garantias absolutas.</p>
+        </div>
+
+        <div class="four-steps">
+          <article class="step-col">
+            <span class="step-num">01</span>
+            <h3>Escolher</h3>
+            <p>Christopher recusa padrões familiares e sociais que considera inautênticos para assumir a própria direção.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">02</span>
+            <h3>Assumir</h3>
+            <p>A liberdade está sempre ligada à responsabilidade pelas consequências concretas de cada decisão.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">03</span>
+            <h3>Responder</h3>
+            <p>Escolher acontece dentro de uma situação concreta (facticidade) e atinge também outras pessoas.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">04</span>
+            <h3>Angustiar-se</h3>
+            <p>Sem garantias prévias de acerto, sustentar o próprio projeto de ser desperta angústia existencial.</p>
+          </article>
+        </div>
+
+        <div class="callout-mist">
+          <p><strong>Ser livre não significa estar livre das consequências.</strong> Christopher pode escolher ir ao Alasca, mas não pode escolher eliminar o frio, a fome ou a imprevisibilidade da natureza.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: AUTENTICIDADE, MÁ-FÉ E DEVIR ==================== -->
+    <section class="slide" data-slide="6" data-title="05 · Autenticidade, Má-fé e Devir">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">05 · Autenticidade &amp; Devir</span></div>
+          <h2>Autenticidade não é apenas rejeitar a sociedade</h2>
+        </div>
+
+        <div class="two-col-balanced">
+          <article class="card card-paper">
+            <span class="card-kicker">Tensão crítica em Sartre</span>
+            <h3>Entre autenticidade e risco de má-fé</h3>
+            <p>Questionar o materialismo e papéis impostos tem força crítica. Porém, ao transformar a independência absoluta em um ideal rígido, Christopher corre o risco de simplificar a existência.</p>
+            <p>Sem afirmar categoricamente que ele age em <strong>má-fé</strong>, surge uma tensão clara: desejar autenticidade enquanto tenta negar que nossa identidade também se constrói na situação concreta e nos vínculos.</p>
+            <div class="mini-quote">“Como fugir?” → <strong>“Como viver de modo coerente com o que valorizo?”</strong></div>
+          </article>
+
+          <article class="card card-emerald-soft">
+            <span class="card-kicker">O devir na estrada</span>
+            <h3>A identidade transforma-se no caminho</h3>
+            <div class="devir-grid">
+              <div class="devir-item">
+                <strong>Novos nomes</strong>
+                <span>Experimenta outras formas de se apresentar ao mundo.</span>
+              </div>
+              <div class="devir-item">
+                <strong>Novos lugares</strong>
+                <span>Cada deslocamento transforma sua percepção da realidade.</span>
+              </div>
+              <div class="devir-item">
+                <strong>Novos encontros</strong>
+                <span>Relações na estrada deslocam sua imagem de autossuficiência.</span>
+              </div>
+              <div class="devir-item">
+                <strong>Nova compreensão</strong>
+                <span>A identidade não está pronta: é vivida e reelaborada.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: VIKTOR FRANKL ==================== -->
+    <section class="slide" data-slide="7" data-title="06 · Viktor Frankl: Do Isolamento ao Sentido">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">06 · Viktor Frankl · Logoterapia</span></div>
+          <h2>Frankl desloca a busca do isolamento para o sentido</h2>
+          <p class="lead">Na Logoterapia, a existência humana é movida pela vontade de sentido — que não se reduz a riqueza ou status, mas também não exige negar todos os vínculos.</p>
+        </div>
+
+        <div class="frankl-layout">
+          <div class="frankl-cards">
+            <article class="card card-paper">
+              <span class="card-kicker">Fontes de sentido</span>
+              <h3>Experiências, ações e encontros</h3>
+              <p>O sentido emerge nas <strong>experiências vividas</strong> (como o contato com a natureza), nas <strong>atividades significativas</strong>, nos <strong>vínculos humanos</strong> e na postura diante de limites inevitáveis.</p>
+            </article>
+
+            <article class="card card-paper">
+              <span class="card-kicker">Autotranscendência</span>
+              <h3>A contradição revelada na estrada</h3>
+              <p>Christopher busca realização pela solidão, mas os encontros humanos ao longo do caminho (acolhimento, afeto e troca) ampliam sua compreensão da vida e mostram que o sentido se realiza ao sair de si em direção ao outro.</p>
+            </article>
+          </div>
+
+          <aside class="quote-monolith">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>A felicidade só é real quando compartilhada.</blockquote>
+            <p class="quote-source">Anotação final de Christopher McCandless no ônibus 142</p>
+            <div class="quote-divider"></div>
+            <p class="quote-prompt">A pergunta existencial deixa de ser apenas <em>“o que quero abandonar?”</em> e passa a ser <strong>“a serviço de que sentido quero viver?”</strong></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: PERSONAGEM 2 — WALT MCCANDLESS ==================== -->
+    <section class="slide" data-slide="8" data-title="07 · Walt McCandless: Controle e Alteridade">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">07 · Personagem 2 · Walt McCandless</span></div>
+          <h2>Walt: entre o cuidado material e a angústia diante da alteridade</h2>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-text">
+            <div class="point-stack">
+              <div class="point-item">
+                <h3>O mundo vivido de Walt</h3>
+                <p>Organiza sua existência em torno de estabilidade, organização familiar, sucesso profissional e segurança financeira — valores que associa ao cuidado com os filhos.</p>
+              </div>
+              <div class="point-item">
+                <h3>Contradições e intenções</h3>
+                <p>Conflitos conjugais e segredos ocultados minam a confiança de Christopher. Na leitura fenomenológica, a experiência do outro não se reduz à intenção de quem age: o que Walt vê como orientação é vivido pelo filho como controle.</p>
+              </div>
+              <div class="point-item">
+                <h3>Angústia diante da liberdade do outro</h3>
+                <p>A partida do filho revela que amar não é controlar o futuro de alguém. Walt é confrontado com a <strong>alteridade</strong> — reconhecer Christopher como sujeito com valores e escolhas próprias.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="media-frame">
+            <div class="clip-monitor">
+              <div class="clip-stage">
+                <img class="clip-poster" src="assets/pais-vinculos.jpg" alt="Walt e Billie McCandless diante da ausência do filho">
+                <div
+                  class="yt-clip-embed"
+                  data-yt-id="D61WbXzDzJM"
+                  data-start="58"
+                  data-end="92"
+                  data-label="Trecho do filme: Walt e Billie recebem as cartas devolvidas de Christopher (sem som)"
+                ></div>
+                <div class="clip-vignette" aria-hidden="true"></div>
+                <div class="clip-top-tag">Trecho do filme · Sem som</div>
+              </div>
+              <div
+                class="cinema-subtitle"
+                data-captions="As cartas devolvidas tornam concreta a ausência de Christopher no lar.|O que Walt interpretava como cuidado foi vivido pelo filho como controle.|Amar alguém não garante poder sobre suas escolhas — a angústia da alteridade."
+              >
+                <p class="caption-text">As cartas devolvidas tornam concreta a ausência de Christopher no lar.</p>
+              </div>
+            </div>
+            <figcaption>Cena: Walt e Billie recebem as cartas devolvidas · Legenda sincronizada</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: PERSONAGEM 3 — BILLIE MCCANDLESS ==================== -->
+    <section class="slide" data-slide="9" data-title="08 · Billie McCandless: Vínculo e Incerteza">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">08 · Personagem 3 · Billie McCandless</span></div>
+          <h2>Billie: a ausência altera o tempo vivido e revela o peso dos vínculos</h2>
+          <p class="lead">Mesmo compartilhando a condição de pais, Billie vive o desaparecimento do filho de maneira própria, que não se confunde com a de Walt.</p>
+        </div>
+
+        <div class="three-cards">
+          <article class="card card-paper">
+            <span class="card-kicker">Temporalidade &amp; Ausência</span>
+            <h3>A incerteza no mundo vivido</h3>
+            <p>O desaparecimento de Christopher não é apenas um fato objetivo: transforma a rotina de Billie, sua relação com o tempo e a possibilidade de imaginar o futuro.</p>
+          </article>
+
+          <article class="card card-paper">
+            <span class="card-kicker">Ser-com (Mitsein)</span>
+            <h3>Liberdade e responsabilidade relacional</h3>
+            <p>A escolha de Christopher é pessoal, mas não ocorre no vazio — ela atravessa uma história compartilhada. Autonomia individual e cuidado pelos vínculos precisam ser considerados juntos.</p>
+          </article>
+
+          <article class="card card-paper">
+            <span class="card-kicker">Finitude &amp; Frankl</span>
+            <h3>Vulnerabilidade sem romantizar a dor</h3>
+            <p>O afeto nos torna vulneráveis diante da separação. A partir de Frankl, buscar sentido na dor é uma possibilidade humana — nunca uma obrigação de transformar todo sofrimento em lição fácil.</p>
+          </article>
+        </div>
+
+        <div class="callout-mist">
+          <p><strong>Duas perspectivas em tensão:</strong> o direito de Christopher de construir o próprio caminho e o impacto emocional profundo de sua ruptura sobre quem permanece.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: LIMITE E FINITUDE ==================== -->
+    <section class="slide" data-slide="10" data-title="09 · Limite, Finitude e Vulnerabilidade">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">09 · Limite &amp; Finitude</span></div>
+          <h2>O limite da aventura revela o limite da autossuficiência</h2>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-text">
+            <p class="body-lg">No Alasca, o isolamento radical confronta Christopher com a <strong>finitude</strong>, a vulnerabilidade corporal e as exigências concretas da sobrevivência.</p>
+            <p class="body-lg">Quando o degelo enche o rio e impede o retorno, fica evidente a distância entre desejar uma vida livre e possuir condições reais para sustentá-la sozinho. A natureza não é apenas símbolo de liberdade: ela impõe limites que não se submetem à vontade individual.</p>
+
+            <div class="trio-mini">
+              <div class="mini-box">
+                <strong>Autonomia</strong>
+                <span>Escolher o próprio caminho, sem garantias.</span>
+              </div>
+              <div class="mini-box mini-box-mist">
+                <strong>Dependência</strong>
+                <span>Limites materiais e necessidade de apoio.</span>
+              </div>
+              <div class="mini-box">
+                <strong>Contradição</strong>
+                <span>Nem heroísmo simples, nem mero fracasso.</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="media-frame">
+            <div class="clip-monitor">
+              <div class="clip-stage">
+                <img class="clip-poster" src="assets/rio-limite.jpg" alt="Cena final no Ônibus 142 no Alasca">
+                <div
+                  class="yt-clip-embed"
+                  data-yt-id="x2k-oo2TT-0"
+                  data-start="118"
+                  data-end="148"
+                  data-label="Trecho do filme: Christopher no Ônibus 142 escreve que a felicidade só é real quando compartilhada (sem som)"
+                ></div>
+                <div class="clip-vignette" aria-hidden="true"></div>
+                <div class="clip-top-tag">Trecho do filme · Sem som</div>
+              </div>
+              <div
+                class="cinema-subtitle"
+                data-captions="No isolamento do Alasca, a natureza impõe limites concretos à vontade individual.|Diante da vulnerabilidade e da finitude, cai a ilusão de autossuficiência absoluta.|“A felicidade só é real quando compartilhada.”"
+              >
+                <p class="caption-text">No isolamento do Alasca, a natureza impõe limites concretos à vontade individual.</p>
+              </div>
+            </div>
+            <figcaption>Cena: Ônibus 142 no Alasca · Finitude e sentido compartilhado</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: CONCLUSÃO E DEBATE ==================== -->
+    <section class="slide" data-slide="11" data-title="10 · Conclusão e Debate">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">10 · Conclusão · Simpósio Existencial</span></div>
+          <h2>Buscar autenticidade também é aprender a pertencer</h2>
+        </div>
+
+        <div class="conclusion-grid">
+          <div class="conclusion-points">
+            <p class="body-lg">A análise de Christopher, Walt e Billie mostra que a autenticidade não pode ser reduzida à rejeição das convenções sociais. A liberdade humana é real, mas sempre situada em condições concretas e relacionais.</p>
+            <p class="body-lg">Os vínculos podem contribuir para a construção de sentido sem anular a singularidade. Viver autenticamente não significa abandonar o mundo — significa compreender o que valorizamos e como nossas escolhas afetam a nós mesmos e aos outros.</p>
+          </div>
+
+          <aside class="symposium-box">
+            <span class="symposium-tag">Pergunta aberta para o debate</span>
+            <p class="symposium-question">“É possível construir uma existência verdadeiramente autêntica e livre sem cair no isolamento — como conciliar a fidelidade aos próprios valores com a responsabilidade pelos vínculos que nos constituem?”</p>
+            <p class="symposium-note">Postura fenomenológica: encerramos com abertura para a reflexão coletiva, e não com um diagnóstico.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: REFERÊNCIAS E DIÁRIO DE BORDO ==================== -->
+    <section class="slide" data-slide="12" data-title="11 · Referências e Diário de Bordo">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="eyebrow-row"><span class="dot"></span><span class="eyebrow">11 · Referências &amp; Integridade Acadêmica</span></div>
+          <h2>Referências bibliográficas e Diário de Bordo do grupo</h2>
+        </div>
+
+        <div class="two-col-balanced">
+          <article class="card card-paper">
+            <span class="card-kicker">Referências (ABNT)</span>
+            <ul class="ref-list">
+              <li><strong>FRANKL, Viktor E.</strong> <em>Em busca de sentido: um psicólogo no campo de concentração.</em> Petrópolis: Vozes, 2022.</li>
+              <li><strong>FRANKL, Viktor E.</strong> <em>Logoterapia e análise existencial: textos de seis décadas.</em> Rio de Janeiro: Forense Universitária, 2012.</li>
+              <li><strong>KRAKAUER, Jon.</strong> <em>Na natureza selvagem.</em> São Paulo: Companhia das Letras, 1998.</li>
+              <li><strong>NA NATUREZA SELVAGEM</strong> (<em>Into the Wild</em>). Direção: Sean Penn. Estados Unidos: Paramount Vantage, 2007. Filme (148 min).</li>
+              <li><strong>SARTRE, Jean-Paul.</strong> <em>O existencialismo é um humanismo.</em> 4. ed. Petrópolis: Vozes, 2023.</li>
+              <li><strong>SARTRE, Jean-Paul.</strong> <em>O ser e o nada: ensaio de ontologia fenomenológica.</em> Petrópolis: Vozes, 2015.</li>
+            </ul>
+          </article>
+
+          <div class="closing-stack">
+            <article class="card card-emerald-soft">
+              <span class="card-kicker">Fenomenologia do Grupo (Diário de Bordo)</span>
+              <p>Construir esta análise foi praticar a própria <strong>epoché</strong>: inicialmente surgiram julgamentos imediatos sobre Christopher e seus pais, mas o diálogo coletivo transformou o grupo em um espaço de escuta, rigor conceitual e responsabilidade compartilhada.</p>
+            </article>
+
+            <article class="card card-paper">
+              <span class="card-kicker">Declaração obrigatória de uso de IA</span>
+              <p class="ia-text">“Foi utilizada ferramenta de Inteligência Artificial generativa como recurso auxiliar para organização de ideias, apoio na revisão textual e criação desta apresentação interativa. O conteúdo final foi revisado pelos integrantes do grupo, que assumem responsabilidade pelas informações apresentadas.”</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra de controle inferior -->
+  <footer class="bottom-nav">
+    <button class="nav-btn" id="btnPrev" type="button" aria-label="Slide anterior">
+      <span aria-hidden="true">←</span>
+      <span class="nav-text">Anterior</span>
+    </button>
+
+    <div class="slide-indicator" id="slideIndicator" role="status" aria-live="polite">
+      <span class="current-num" id="currentNum">01</span>
+      <span class="slash">/</span>
+      <span class="total-num" id="totalNum">12</span>
+      <span class="indicator-title" id="indicatorTitle">Capa · Na Natureza Selvagem</span>
+    </div>
+
+    <button class="nav-btn nav-btn-primary" id="btnNext" type="button" aria-label="Próximo slide">
+      <span class="nav-text">Próximo</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </footer>
+
+  <!-- Painel lateral opcional: Roteiro do Apresentador -->
+  <aside class="notes-drawer" id="notesDrawer" aria-hidden="true">
+    <div class="notes-header">
+      <div>
+        <span class="notes-kicker" id="notesSpeaker">Bloco 1 · Abertura</span>
+        <h3>Roteiro de fala</h3>
+      </div>
+      <button class="close-btn" id="btnCloseNotes" type="button" aria-label="Fechar roteiro">✕</button>
+    </div>
+    <div class="notes-meta">
+      <span class="notes-pill" id="notesTime">~45 seg</span>
+      <span class="notes-pill" id="notesSlideRef">Slide 01 / 12</span>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+    <p class="notes-tip">Dica: mantenha este painel fechado no telão da sala e abra no celular para acompanhar as falas (atalho: tecla <strong>N</strong>).</p>
+  </aside>
+
+  <!-- Modal de Índice visual dos Slides -->
+  <div class="modal-backdrop" id="overviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Índice de slides">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Navegação rápida</span>
+          <h3>Índice da Apresentação</h3>
+        </div>
+        <button class="close-btn" id="btnCloseOverview" type="button" aria-label="Fechar índice">✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
