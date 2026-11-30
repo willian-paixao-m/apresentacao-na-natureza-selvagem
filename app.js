@@ -139,7 +139,28 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
   }
 
-  // Sincroniza legendas em português e a sequência de quadros cinematográficos (100% sem anúncios)
+  // Controla a reprodução dos vídeos nativos MP4 sem som (pausa nos slides inativos)
+  function syncNativeVideos(activeIndex) {
+    slides.forEach((slide, idx) => {
+      const videos = slide.querySelectorAll('video');
+      videos.forEach((video) => {
+        video.muted = true;
+        if (idx === activeIndex) {
+          try {
+            video.currentTime = 0;
+          } catch {}
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          video.pause();
+        }
+      });
+    });
+  }
+
+  // Sincroniza legendas em português no slide ativo
   function syncCaptions(activeIndex) {
     clearInterval(captionTimer);
     const activeSlide = slides[activeIndex];
@@ -148,31 +169,15 @@
 
     const lines = captionBox.dataset.captions.split('|').map((s) => s.trim()).filter(Boolean);
     const textEl = captionBox.querySelector('.caption-text');
-    const shots = Array.from(activeSlide.querySelectorAll('.cinema-shot'));
-    const shotMap = (captionBox.dataset.shotMap || '')
-      .split(',')
-      .map((n) => Number(n.trim()))
-      .filter((n) => !Number.isNaN(n));
-
     if (!textEl || lines.length === 0) return;
-
-    const applyShot = (stepIdx) => {
-      if (shots.length === 0) return;
-      const targetShot = shotMap.length > stepIdx ? shotMap[stepIdx] : stepIdx % shots.length;
-      shots.forEach((img, idx) => {
-        img.classList.toggle('is-showing', idx === targetShot);
-      });
-    };
 
     let lineIdx = 0;
     textEl.classList.remove('is-fading');
     textEl.textContent = lines[0];
-    applyShot(0);
 
     const advanceCaption = () => {
       lineIdx = (lineIdx + 1) % lines.length;
       textEl.classList.add('is-fading');
-      applyShot(lineIdx);
       setTimeout(() => {
         textEl.textContent = lines[lineIdx];
         textEl.classList.remove('is-fading');
@@ -233,6 +238,7 @@
 
     updateNotes(clamped);
     renderOverview();
+    syncNativeVideos(clamped);
     syncCaptions(clamped);
 
     if (updateHash) {
