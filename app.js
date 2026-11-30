@@ -139,62 +139,7 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
   }
 
-  // Monta o trecho do filme (sem som, em loop) apenas no slide ativo
-  function buildYouTubeUrl(id, start, end) {
-    const params = new URLSearchParams({
-      autoplay: '1',
-      mute: '1',
-      controls: '0',
-      rel: '0',
-      modestbranding: '1',
-      playsinline: '1',
-      loop: '1',
-      playlist: id,
-      start: String(start || 0),
-      iv_load_policy: '3',
-      disablekb: '1',
-      fs: '0',
-      cc_load_policy: '0'
-    });
-    if (end) {
-      params.set('end', String(end));
-    }
-    return `https://www.youtube.com/embed/${id}?${params.toString()}`;
-  }
-
-  function syncMovieClips(activeIndex) {
-    slides.forEach((slide, idx) => {
-      const holders = slide.querySelectorAll('[data-yt-id]');
-      holders.forEach((holder) => {
-        if (idx === activeIndex) {
-          if (!holder.querySelector('iframe')) {
-            const id = holder.dataset.ytId;
-            const start = holder.dataset.start;
-            const end = holder.dataset.end;
-            const label = holder.dataset.label || 'Trecho do filme Na Natureza Selvagem sem som';
-
-            const iframe = document.createElement('iframe');
-            iframe.src = buildYouTubeUrl(id, start, end);
-            iframe.title = label;
-            iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            iframe.setAttribute('tabindex', '-1');
-            iframe.addEventListener('load', () => {
-              iframe.classList.add('is-loaded');
-            });
-            holder.appendChild(iframe);
-          }
-        } else {
-          // Desmonta iframes de slides inativos para economizar banda e reiniciar no tempo certo
-          if (holder.firstChild) {
-            holder.innerHTML = '';
-          }
-        }
-      });
-    });
-  }
-
-  // Sincroniza legendas em português em ciclo suave no slide ativo
+  // Sincroniza legendas em português e a sequência de quadros cinematográficos (100% sem anúncios)
   function syncCaptions(activeIndex) {
     clearInterval(captionTimer);
     const activeSlide = slides[activeIndex];
@@ -203,15 +148,31 @@
 
     const lines = captionBox.dataset.captions.split('|').map((s) => s.trim()).filter(Boolean);
     const textEl = captionBox.querySelector('.caption-text');
+    const shots = Array.from(activeSlide.querySelectorAll('.cinema-shot'));
+    const shotMap = (captionBox.dataset.shotMap || '')
+      .split(',')
+      .map((n) => Number(n.trim()))
+      .filter((n) => !Number.isNaN(n));
+
     if (!textEl || lines.length === 0) return;
+
+    const applyShot = (stepIdx) => {
+      if (shots.length === 0) return;
+      const targetShot = shotMap.length > stepIdx ? shotMap[stepIdx] : stepIdx % shots.length;
+      shots.forEach((img, idx) => {
+        img.classList.toggle('is-showing', idx === targetShot);
+      });
+    };
 
     let lineIdx = 0;
     textEl.classList.remove('is-fading');
     textEl.textContent = lines[0];
+    applyShot(0);
 
     const advanceCaption = () => {
       lineIdx = (lineIdx + 1) % lines.length;
       textEl.classList.add('is-fading');
+      applyShot(lineIdx);
       setTimeout(() => {
         textEl.textContent = lines[lineIdx];
         textEl.classList.remove('is-fading');
@@ -272,7 +233,6 @@
 
     updateNotes(clamped);
     renderOverview();
-    syncMovieClips(clamped);
     syncCaptions(clamped);
 
     if (updateHash) {

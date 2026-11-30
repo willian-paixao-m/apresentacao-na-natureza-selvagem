@@ -308,30 +308,19 @@ h3 {
   object-position: center;
 }
 
-.yt-clip-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-  clip-path: inset(0);
+.cover-motion {
+  transform: scale(1.03);
+  animation: cinemaDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-.yt-clip-bg iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100vw, 178vh);
-  height: max(100vh, 56.5vw);
-  transform: translate(-50%, -50%);
-  border: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 700ms ease;
-}
-
-.yt-clip-bg iframe.is-loaded {
-  opacity: 1;
+@keyframes cinemaDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
 }
 
 .cover-overlay {
@@ -562,37 +551,31 @@ h3 {
   clip-path: inset(0);
 }
 
-.clip-stage .clip-poster {
+.clip-stage .cinema-shot {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 0;
-}
-
-.yt-clip-embed {
-  position: absolute;
-  inset: 0;
   z-index: 1;
-  overflow: hidden;
-  clip-path: inset(0);
-  pointer-events: none;
-}
-
-.yt-clip-embed iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  pointer-events: none;
   opacity: 0;
-  transition: opacity 600ms ease;
+  transform: scale(1.02);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.yt-clip-embed iframe.is-loaded {
+.clip-stage .cinema-shot.is-showing {
   opacity: 1;
+  animation: shotPan 14s ease-in-out infinite alternate;
+}
+
+@keyframes shotPan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.4%, -0.8%, 0);
+  }
 }
 
 .clip-vignette {
