@@ -120,7 +120,7 @@
       block: 'Encerramento · Referências',
       time: '~30 seg',
       paragraphs: [
-        'Aqui estão nossas referências bibliográficas alinhadas à ementa da disciplina, a síntese do nosso Diário de Bordo sobre a experiência do grupo e a declaração obrigatória de uso de Inteligência Artificial.',
+        'Aqui estão nossas referências bibliográficas alinhadas à ementa da disciplina e a síntese do nosso Diário de Bordo sobre a experiência vivida pelo grupo.',
         'Muito obrigado! Ficamos à disposição para o debate e para as perguntas das professoras.'
       ]
     }
